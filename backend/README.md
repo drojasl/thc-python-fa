@@ -29,7 +29,9 @@ The API is available at `http://localhost:8000`, with automatic interactive docs
 
 Run backend commands from `./backend/` with `uv run`. Make sure your editor uses the Python interpreter at `.venv/bin/python` in the project root.
 
-Modify or add SQLModel models for data and SQL tables in `./backend/app/models.py`, API endpoints in `./backend/app/api/`, CRUD (Create, Read, Update, Delete) utils in `./backend/app/crud.py`.
+Modify or add SQLModel models for data and SQL tables in `./backend/app/models/` (for example `user.py` and `item.py`), API endpoints in `./backend/app/api/`, CRUD (Create, Read, Update, Delete) utils in `./backend/app/crud.py`.
+
+To add a new model, create a module in `./backend/app/models/` and export it from `./backend/app/models/__init__.py` so that existing imports such as `from app.models import ...` keep working.
 
 ## VS Code
 
@@ -94,7 +96,7 @@ When the tests run, they generate `htmlcov/index.html`. Open it in your browser 
 
 Make sure you create a revision of your models and upgrade the database with that revision every time you change them. From the `backend` directory, use `uv` to run Alembic against the PostgreSQL container:
 
-* Alembic is already configured to import your SQLModel models from `./backend/app/models.py`.
+* Alembic is already configured to import your SQLModel models from `./backend/app/models/`.
 
 * After changing a model (for example, adding a column), create a revision:
 

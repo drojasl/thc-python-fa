@@ -363,7 +363,7 @@ Once the application is running, you can start implementing your requirements.
 
 ### Backend
 
-- SQLModel models: `backend/app/models.py`
+- SQLModel models: `backend/app/models/` (split into `user.py`, `item.py`, and `common.py`)
 - API endpoints: `backend/app/api/`
 - CRUD operations: `backend/app/crud.py`
 - Database migrations: `backend/app/alembic/versions/`
